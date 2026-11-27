@@ -31,7 +31,7 @@ const r=await fetch("https://api.ipify.org?format=json");
 if(!r.ok)throw Error();
 address=(await r.json()).ip;
 document.getElementById("ip").textContent=address;
-document.getElementById("pageTitle").textContent=address;
+document.title=address.replace(/[0-9]/g,c=>String.fromCodePoint(0x1D7EC+Number(c)));
 document.getElementById("info").textContent="Odczyt: "+new Date().toLocaleString("pl-PL");
 }catch(e){
 document.getElementById("ip").textContent="Nie udało się pobrać IP";
