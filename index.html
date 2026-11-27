@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mój adres IP</title>
+<title id="pageTitle">Pobieranie IP...</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#101827;color:#fff;font-family:Arial,sans-serif}
@@ -31,6 +31,7 @@ const r=await fetch("https://api.ipify.org?format=json");
 if(!r.ok)throw Error();
 address=(await r.json()).ip;
 document.getElementById("ip").textContent=address;
+document.getElementById("pageTitle").textContent=address;
 document.getElementById("info").textContent="Odczyt: "+new Date().toLocaleString("pl-PL");
 }catch(e){
 document.getElementById("ip").textContent="Nie udało się pobrać IP";
